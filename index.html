@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snowman, again</title>
 <meta name="claude:search" content="A tiny cozy winter game where a melted snowman is rebuilt and brought back to life. Roll snowballs to stack him, name him, dress him in hats and scarves, adopt a snow-dog, throw snowballs, shake up a blizzard, switch to an aurora night and tap the sun away before it melts him. Illustrated snowy scene with a cabin and pine trees, like a little snow globe toy.">
+<meta name="theme-color" content="#7fa9df">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your snowman melted.">
+<meta property="og:description" content="But you can still bring him back.">
+<meta property="og:url" content="https://yasserboukeloua.github.io/snowman-again/">
+<meta property="og:image" content="https://yasserboukeloua.github.io/snowman-again/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,13 +21,13 @@
 :root{color-scheme:dark;--ink:#1f2a44;--card:#fffdf8;--accent:#e2574c}
 *{box-sizing:border-box;min-width:0}
 [hidden],.hidden{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:#1b2340;font-family:Fredoka,ui-rounded,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;-webkit-text-size-adjust:100%;margin:0;height:100%;overflow:hidden;background:#1b2340;font-family:Fredoka,ui-rounded,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
 header{position:fixed;left:16px;top:12px;pointer-events:none;text-shadow:0 1px 10px rgba(20,30,70,.45)}
 h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:600;line-height:1.05}
 #sub{margin:4px 0 0;font-size:15px;opacity:.95}
 #top{position:fixed;right:12px;top:12px;display:flex;gap:8px}
-button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:500;font-size:16px;box-shadow:0 4px 14px rgba(10,20,50,.22);transition:transform .12s}
+button{touch-action:manipulation;font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:500;font-size:16px;box-shadow:0 4px 14px rgba(10,20,50,.22);transition:transform .12s}
 button:active{transform:scale(.93)}
 button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 .round{width:44px;padding:0;display:grid;place-items:center}
@@ -28,14 +37,17 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offse
 .card{position:fixed;left:50%;top:clamp(76px,15vh,150px);transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:26px;padding:24px 24px 22px;width:min(380px,calc(100% - 32px));text-align:center;box-shadow:0 22px 60px rgba(10,20,50,.35)}
 .card h2{margin:0 0 8px;font-size:28px;line-height:1.1;font-weight:600}
 .card p{margin:0 0 18px;font-size:16px;line-height:1.45;color:#4a5470}
-#nm{font:inherit;font-size:18px;width:100%;min-height:48px;border-radius:14px;border:2px solid #d7deea;padding:0 14px;margin-bottom:14px;color:var(--ink);background:#fff;text-align:center}
-#hint{position:fixed;left:50%;top:max(80px,13vh);transform:translateX(-50%);background:rgba(255,255,255,.94);color:var(--ink);padding:10px 18px;border-radius:999px;font-size:16px;font-weight:500;box-shadow:0 6px 20px rgba(10,20,50,.2);max-width:calc(100% - 32px);text-align:center;transition:opacity .35s;pointer-events:none}
+#nm{-webkit-user-select:text;user-select:text;font:inherit;font-size:18px;width:100%;min-height:48px;border-radius:14px;border:2px solid #d7deea;padding:0 14px;margin-bottom:14px;color:var(--ink);background:#fff;text-align:center}
+#hint{position:fixed;left:50%;top:max(80px,13vh);transform:translateX(-50%);background:rgba(255,255,255,.94);color:var(--ink);padding:10px 18px;border-radius:999px;font-size:16px;font-weight:500;box-shadow:0 6px 20px rgba(10,20,50,.2);width:max-content;max-width:calc(100% - 32px);text-align:center;transition:opacity .35s;pointer-events:none}
 #hint.off{opacity:0}
 #hint.low{top:auto;bottom:132px}
 #modal{position:fixed;inset:0;background:rgba(10,15,35,.62);display:grid;place-items:center;padding:16px}
 #modal .box{background:var(--card);color:var(--ink);border-radius:24px;padding:16px;width:min(560px,100%);text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.4)}
-#pc{width:100%;max-height:62vh;object-fit:contain;border-radius:12px;display:block;user-select:auto;-webkit-touch-callout:default}
+#pc{width:100%;max-height:62vh;object-fit:contain;border-radius:12px;display:block;-webkit-user-select:auto;user-select:auto;touch-action:auto;-webkit-touch-callout:default}
 #modal p{margin:12px 0;font-size:15px;color:#4a5470}
+@media (max-width:400px){h1{font-size:21px}#again{padding:0 13px;font-size:15px}}
+.mouse{display:none}
+@media (hover:hover) and (pointer:fine){.mouse{display:inline}}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
@@ -76,7 +88,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offse
 <div id="modal" hidden>
   <div class="box">
     <img id="pc" alt="Postcard of the snowman">
-    <p>Press and hold the picture (or right-click it) to save it.</p>
+    <p>Press and hold<span class="mouse"> (or right-click)</span> the picture to save it.</p>
     <button id="close">Back to the snow</button>
   </div>
 </div>
@@ -117,7 +129,7 @@ let AC = null, master, fx, musicBus, muted = false, mt = 0, ms = 0;
 const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function audio() {
-  if (AC) { if (AC.state === 'suspended') AC.resume().catch(() => {}); return; }
+  if (AC) { if (AC.state !== 'running') AC.resume().catch(() => {}); return; }
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     master = AC.createGain(); master.gain.value = muted ? 0 : .6; master.connect(AC.destination);
@@ -724,16 +736,16 @@ function postcard() {
   talk.q = []; talk.cur = null; shakeT = 0; draw();
   const cw = Math.min(W, Math.max(H * 1.05, 620 * S)), ch = Math.min(H, cw * 1.05);
   const sx = cl((SX + CAB.x) / 2 - cw / 2, 0, W - cw), sy = cl(GY - ch * .78, 0, H - ch);
-  const pw = 1000, ih = Math.round(pw * ch / cw), pad = 36, cap = 120;
+  const pw = 1000, ih = Math.round(pw * ch / cw), pad = 36, cap = 150;
   const c = document.createElement('canvas'); c.width = pw + pad * 2; c.height = ih + pad * 2 + cap;
   const g = c.getContext('2d');
   g.fillStyle = '#fffdf8'; g.fillRect(0, 0, c.width, c.height);
   g.drawImage(cv, sx * DPR, sy * DPR, cw * DPR, ch * DPR, pad, pad, pw, ih);
-  g.textAlign = 'center'; g.fillStyle = '#1f2a44'; g.font = '600 44px Fredoka, sans-serif';
-  g.fillText(`${st.name}: still here, still cool.`, c.width / 2, ih + pad + 66);
-  g.font = '400 26px Fredoka, sans-serif'; g.fillStyle = '#6a7390';
+  g.textAlign = 'center'; g.fillStyle = '#1f2a44'; g.font = '600 54px Fredoka, sans-serif';
+  g.fillText(`${st.name}: still here, still cool.`, c.width / 2, ih + pad + 76);
+  g.font = '400 36px Fredoka, sans-serif'; g.fillStyle = '#6a7390';
   const d = new Date().toLocaleDateString(undefined, {month: 'long', day: 'numeric', year: 'numeric'});
-  g.fillText(d + (st.saves ? ` · saved from the sun ${st.saves}×` : ''), c.width / 2, ih + pad + 108);
+  g.fillText(d + (st.saves ? ` · saved from the sun ${st.saves}×` : ''), c.width / 2, ih + pad + 134);
   $('pc').src = c.toDataURL('image/png'); $('modal').hidden = false; plink(1046);
 }
 function updHead() {
@@ -814,6 +826,8 @@ $('snd').onclick = () => {
 $('close').onclick = () => { $('modal').hidden = true; };
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal') $('modal').hidden = true; });
 addEventListener('resize', resize);
+// go quiet when she switches apps or locks the phone
+document.addEventListener('visibilitychange', () => { if (AC) (document.hidden ? AC.suspend() : AC.resume()).catch(() => {}); });
 
 /* ---------- boot ---------- */
 let started = false, last = performance.now();
